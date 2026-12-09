@@ -3,9 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { chrome, nav } from "@/content/site";
 import { Arrow, BrandLockup } from "./brand";
-
-const sections = [["Our brands", "brands"], ["Our approach", "approach"], ["The company", "company"]];
 
 export function Navigation() {
   const pathname = usePathname();
@@ -16,7 +15,6 @@ function NavigationMenu({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
-  const sectionHref = (id: string) => pathname === "/" ? `#${id}` : `/#${id}`;
 
   useEffect(() => {
     if (!open) return;
@@ -38,20 +36,54 @@ function NavigationMenu({ pathname }: { pathname: string }) {
     };
   }, [open]);
 
-  return <header className="site-header" ref={header}>
-    <div className="nav-inner container">
-      <Link className="home-link" href="/" aria-label="Automated Brands home" onClick={() => setOpen(false)}><BrandLockup id="header" /></Link>
-      <nav className="desktop-nav" aria-label="Primary navigation">{sections.map(([label, id]) => <Link key={id} href={sectionHref(id)}>{label}</Link>)}</nav>
-      <div className="nav-actions">
-        <Link className="button button-small button-silver" href="/partners" aria-current={pathname === "/partners" ? "page" : undefined} onClick={() => setOpen(false)}>Partner with us <Arrow diagonal /></Link>
-        <button className="menu-toggle" ref={toggle} aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}><span className={open ? "menu-lines is-open" : "menu-lines"}><i /><i /></span></button>
+  return (
+    <header className="site-header" ref={header}>
+      <div className="nav-inner container">
+        <Link className="home-link" href="/" aria-label={chrome.homeAria} onClick={() => setOpen(false)}>
+          <BrandLockup />
+        </Link>
+        <nav className="desktop-nav" aria-label={chrome.primaryNavAria}>
+          {nav.links.map(link => (
+            <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined}>
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="nav-actions">
+          <Link
+            className="button button-small"
+            href={nav.cta.href}
+            aria-current={pathname === nav.cta.href ? "page" : undefined}
+            onClick={() => setOpen(false)}
+          >
+            {nav.cta.label} <Arrow diagonal />
+          </Link>
+          <button
+            className="menu-toggle"
+            ref={toggle}
+            aria-label={open ? chrome.closeNav : chrome.openNav}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            onClick={() => setOpen(!open)}
+          >
+            <span className={open ? "menu-lines is-open" : "menu-lines"}><i /><i /></span>
+          </button>
+        </div>
       </div>
-    </div>
-    <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation" hidden={!open}>
-      {sections.map(([label, id], i) => <Link key={id} href={sectionHref(id)} onClick={() => setOpen(false)}><span className="mono">0{i + 1}</span>{label}<Arrow /></Link>)}
-      <Link href="/partners" onClick={() => setOpen(false)}><span className="mono">04</span>Partnerships<Arrow /></Link>
-    </nav>
-    <noscript><style>{`.menu-toggle { display: none !important; } .no-js-nav { display: flex !important; }`}</style></noscript>
-    <nav className="no-js-nav container" aria-label="Navigation without JavaScript">{sections.map(([label, id]) => <a key={id} href={sectionHref(id)}>{label}</a>)}</nav>
-  </header>;
+      <nav id="mobile-navigation" className="mobile-nav" aria-label={chrome.mobileNavAria} hidden={!open}>
+        {nav.links.map(link => (
+          <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>
+            {link.label}<Arrow />
+          </Link>
+        ))}
+        <Link href={nav.cta.href} onClick={() => setOpen(false)}>
+          {nav.cta.label}<Arrow />
+        </Link>
+      </nav>
+      <noscript><style>{`.menu-toggle { display: none !important; } .no-js-nav { display: flex !important; }`}</style></noscript>
+      <nav className="no-js-nav container" aria-label={chrome.noJsNavAria}>
+        {nav.links.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
+      </nav>
+    </header>
+  );
 }

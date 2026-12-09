@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
+import { publicRoutes } from "@/content/site";
 import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["/", "/partners", "/partners/distribution", "/partners/opportunities", "/build-with-us"].map(path => ({
+  return publicRoutes.map(path => ({
     url: `${siteUrl}${path === "/" ? "" : path}`,
     changeFrequency: "monthly",
-    priority: path === "/" ? 1 : path === "/build-with-us" ? 0.5 : 0.8,
+    priority: path === "/" ? 1 : 0.8,
   }));
 }

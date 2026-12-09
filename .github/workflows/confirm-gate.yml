@@ -1,0 +1,15 @@
+name: Confirm gate
+
+# Blocks a main release while docs/confirm-items.md still lists open items.
+# Pull requests against main do not fail this job, so review PRs stay green.
+on:
+  push:
+    branches: [main]
+
+jobs:
+  confirm-items-closed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fail if CONFIRM items are still open
+        run: node scripts/confirm-gate.mjs --enforce
