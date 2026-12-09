@@ -4,6 +4,12 @@ const nextConfig: NextConfig = {
   turbopack: { root: process.cwd() },
   outputFileTracingRoot: process.cwd(),
   poweredByHeader: false,
+  async redirects() {
+    return [
+      { source: "/partners/:path*", destination: "/", permanent: true },
+      { source: "/build-with-us/:path*", destination: "/", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/(.*)", headers: [
       { key: "X-Content-Type-Options", value: "nosniff" },

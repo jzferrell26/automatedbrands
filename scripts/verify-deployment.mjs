@@ -13,12 +13,16 @@ for (let attempt = 1; attempt <= 24; attempt++) {
     if (actual !== last || attempt % 4 === 0) console.log(JSON.stringify({ attempt, status: response.status, expected, actual }));
     last = actual;
     if (response.ok && actual === expected) {
-      if (!html.includes('Distinct identities.') || !html.includes('Explore our brands') || html.includes('Build my project brief')) throw new Error('Revision matches, but expected parent-company content is missing.');
-      for (const path of ['/partners', '/partners/distribution', '/partners/opportunities', '/build-with-us']) {
+      if (!html.includes('AI hosts. Labeled AI.') || !html.includes('Paid link. AutomatedBrands earns a commission if you buy through it.') || html.includes('AutomatedRE')) throw new Error('Revision matches, but expected AI-host content is missing.');
+      for (const path of ['/personas', '/waitlist', '/disclosure']) {
         const route = await fetch(`${origin}${path}`, { signal: AbortSignal.timeout(15000) });
         if (!route.ok) throw new Error(`${path} returned ${route.status}`);
         const routeHtml = await route.text();
         if (!routeHtml.includes(`content="${expected}"`)) throw new Error(`${path} did not serve the expected revision`);
+      }
+      for (const path of ['/partners', '/partners/distribution', '/partners/opportunities', '/build-with-us']) {
+        const redirected = await fetch(`${origin}${path}`, { redirect: 'manual', signal: AbortSignal.timeout(15000) });
+        if (redirected.status !== 308) throw new Error(`${path} returned ${redirected.status} instead of 308`);
       }
       const proof = { url: origin, expected, actual, status: response.status, checkedAt: new Date().toISOString() };
       await fs.mkdir('artifacts', { recursive: true });
