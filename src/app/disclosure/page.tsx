@@ -9,7 +9,7 @@ export default function DisclosurePage() {
     <>
       <section className="interior-hero container">
         <h1>{disclosurePage.title}</h1>
-        <p className="status-line">{disclosurePage.updated}</p>
+        {disclosurePage.updated ? <p className="status-line">{disclosurePage.updated}</p> : null}
       </section>
       <section className="section" aria-label={disclosurePage.title}>
         <div className="container disclosure-page-grid">

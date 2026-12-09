@@ -16,7 +16,11 @@ export function Footer() {
             <Link key={link.href} href={link.href}>{link.label}</Link>
           ))}
         </nav>
-        <p className="footer-contact">{footer.contact}</p>
+        {footer.contactLabel ? (
+          <p className="footer-contact">
+            <Link href={footer.contactHref}>{footer.contactLabel}</Link>
+          </p>
+        ) : null}
         <div className="footer-bottom">
           <span>{footer.copyright}</span>
         </div>

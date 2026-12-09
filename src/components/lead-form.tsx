@@ -84,7 +84,7 @@ export function LeadForm({ presetService = "" }: { presetService?: string }) {
             {serviceOptions.map(option => <option key={option.value} value={option.label}>{option.label}</option>)}
           </select>
         </label>
-        <p className="field-hint">{formCopy.needConfirm}</p>
+        {formCopy.needConfirm ? <p className="field-hint">{formCopy.needConfirm}</p> : null}
         <label className="field" htmlFor="project-company">
           {formCopy.companyLabel}
           <input id="project-company" name="company" autoComplete="organization" required maxLength={180} placeholder={formCopy.companyPlaceholder} />
@@ -124,11 +124,7 @@ export function LeadForm({ presetService = "" }: { presetService?: string }) {
         <label htmlFor="project-draft">{formCopy.heading}<textarea id="project-draft" value={draft} readOnly rows={11} /></label>
         <div className="result-actions">
           <a className="button" href={mailtoWithBody}>{formCopy.openDraft} <Arrow diagonal /></a>
-          {bookedUrl ? (
-            <a className="button" href={bookedUrl}>{calendar.label}</a>
-          ) : (
-            <a className="button" href="#" aria-disabled="true" tabIndex={-1}>{calendar.label}</a>
-          )}
+          <a className="button" href={bookedUrl || calendar.href}>{calendar.label}</a>
         </div>
         <button className="edit-introduction" type="button" onClick={edit}>{formCopy.submit}</button>
       </div>

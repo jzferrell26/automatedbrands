@@ -1,6 +1,6 @@
 /**
  * All user-facing copy. Paste-ready strings from Rio Version 2.
- * [CONFIRM: ...] markers stay visible for review. Do not invent replacements.
+ * Bracketed CONFIRM tags are not rendered. Open items live in docs/confirm-items.md.
  * FK NOTE lines and the NOTES BLOCK were not pasted.
  */
 
@@ -123,13 +123,15 @@ export const footer = {
     { label: "Contact", href: "/contact" },
     { label: "Disclosure", href: "/disclosure" },
   ],
-  contact: "[CONFIRM: contact email]",
-  copyright: "© 2026 AutomatedBrands. [CONFIRM: legal entity]",
+  contactLabel: "Send a project brief",
+  contactHref: "/contact",
+  copyright: "© 2026 AutomatedBrands.",
 };
 
 export const calendar = {
   url: "",
-  label: "Pick a time for a call [CONFIRM: calendar URL]",
+  label: "Book a call",
+  href: "/contact#project-form",
 };
 
 export const creators = {
@@ -140,7 +142,7 @@ export const creators = {
       name: "Nora",
       topic: "Courses",
       status: "pilot" as const,
-      statusLabel: "Pilot creator, planned [CONFIRM: statuses]",
+      statusLabel: "Pilot creator, planned",
       line: "Explains courses and says plainly who each one is not for.",
       note: "",
     },
@@ -159,7 +161,7 @@ export const creators = {
       topic: "CRM and automation explainers",
       status: "pending" as const,
       statusLabel: "On hold. Not active.",
-      line: "Waits for the platform she explains to confirm in writing. No posts and no links until then. [CONFIRM: Maren wording]",
+      line: "Waits for the platform she explains to confirm in writing. No posts and no links until then.",
       note: "",
     },
     {
@@ -187,7 +189,7 @@ export const home = {
     title: "What we build",
     rows: [
       {
-        name: "Brand Audit [CONFIRM: track names]",
+        name: "Brand Audit",
         line: "We review your site, socials and content. You get a short recorded walkthrough, three content ideas and a one-page plan.",
         href: "/contact?service=audit",
         linkLabel: "Get a brand audit",
@@ -254,7 +256,7 @@ export const ugcPage = {
       { name: "AI creator videos", line: "Videos presented by a labeled AI creator. The label is always on screen." },
       { name: "Your footage, edited", line: "Send us your own clips. We cut them into short videos." },
     ],
-    under: "Delivered as a monthly batch. Each batch gets an approval round, and a monthly review keeps it on track. [CONFIRM: process promises]",
+    under: "Delivered as a monthly batch. Each batch gets an approval round, and a monthly review keeps it on track.",
   },
   creators: {
     title: "Meet our AI creators",
@@ -284,7 +286,7 @@ export const webPage = {
       { name: "Brand voice and copy", line: "Copy support so the site sounds like your content." },
       { name: "Launch support", line: "We help you get it live and check it once it is." },
     ],
-    care: "Optional Site Care: monthly hosting, updates and a check-in. [CONFIRM: process promises]",
+    care: "Optional Site Care: monthly hosting, updates and a check-in.",
   },
   work: {
     title: "Web design work",
@@ -301,7 +303,7 @@ export const webPage = {
 export const workPage = {
   title: "Work",
   intro: "Real projects, described by what was built. This page shows one today.",
-  liveLabel: "Visit the live site [CONFIRM: work card details and link]",
+  liveLabel: "Visit the live site",
   closing: {
     title: "Want your project on this page?",
     primary: cta.primary,
@@ -319,17 +321,16 @@ export const visibleWork = [
       "A questions section on the home page",
     ],
     href: "https://jonathanferrell.com",
-    linkLabel: "Visit the live site [CONFIRM: work card details and link]",
+    linkLabel: "Visit the live site",
   },
 ] as const;
 
 /**
  * Hidden until Jonathan confirms naming clients. Not rendered on any page.
  * Two held candidates from the brief are omitted entirely (salon 404, and a
- * mortgage site that also 404s).
+ * mortgage site that also 404s). Open question is listed in docs/confirm-items.md.
  */
 export const hiddenWork = [
-  // [CONFIRM: can /work show Cuantico work?]
   {
     id: "momentum-builder",
     category: "Event app",
@@ -393,17 +394,17 @@ export const howPage = {
 export const contactPage = {
   title: "Start a project",
   intro: "Five short questions. Tell us what you need and we will take it from there.",
-  emailLine: "Prefer email? Write to [CONFIRM: contact email].",
+  emailLine: "Prefer email? Use the project brief form.",
 };
 
 export const disclosurePage = {
   title: "Disclosure",
   intro: "",
-  updated: "[CONFIRM: date at publish]",
+  updated: "",
   sections: [
     {
       title: "AI creators are labeled AI",
-      text: "The creators in our showcase, AI creators Nora, Tessa, Maren and Leila, are fictional, AI-generated characters. None is a real person. Each is labeled as AI on its card and in any video it appears in. An AI creator never says she used a product and never claims a result. Maren is on hold and not active. When an AI creator points to a course sold by the team behind AutomatedBrands, the video says: AutomatedBrands is made by the team that sells this course. [CONFIRM: counsel review, own-product line]",
+      text: "The creators in our showcase, AI creators Nora, Tessa, Maren and Leila, are fictional, AI-generated characters. None is a real person. Each is labeled as AI on its card and in any video it appears in. An AI creator never says she used a product and never claims a result. Maren is on hold and not active. When an AI creator points to a course sold by the team behind AutomatedBrands, the video says: AutomatedBrands is made by the team that sells this course.",
     },
     {
       title: "Paid links",
@@ -417,11 +418,11 @@ export const disclosurePage = {
     },
     {
       title: "Form information",
-      text: "The project brief form asks for your name, email, business details and goal. We use them only to reply about your project. We do not sell them. [CONFIRM: privacy page]",
+      text: "The project brief form asks for your name, email, business details and goal. We use them only to reply about your project. We do not sell them.",
     },
     {
       title: "Corrections",
-      text: "See a missing label or a claim that does not hold up? Write to [CONFIRM: contact email] and we will fix it.",
+      text: "See a missing label or a claim that does not hold up? Send a project brief and we will fix it.",
     },
   ],
 };
@@ -456,7 +457,7 @@ export const forms = {
     intro: "",
     needLabel: "What do you need?",
     needPlaceholder: "Choose one",
-    needConfirm: "[CONFIRM: track names]",
+    needConfirm: "",
     needError: "Choose the option that fits best.",
     companyLabel: "Business name and website",
     companyPlaceholder: "Your business name and web address",
@@ -475,7 +476,7 @@ export const forms = {
     aiError: "Choose one so we can plan the right way.",
     consent: "Yes, you can email me about this project. I can unsubscribe any time.",
     consentError: "Tick the box so we know it is okay to email you.",
-    privacy: "We use your details only to reply about your project. We do not sell them. [CONFIRM: privacy page]",
+    privacy: "We use your details only to reply about your project. We do not sell them.",
     submit: "Prepare my email",
     sending: "Sending",
     failure: "Something went wrong and your brief was not sent. Please try again in a minute.",

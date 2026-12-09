@@ -22,7 +22,6 @@ export function BrandLockup({ variant = "light" }: { variant?: "light" | "dark" 
   const src = variant === "dark" ? "/brand/wordmark-dark.svg" : "/brand/wordmark-light.svg";
   return (
     <span className="brand-lockup">
-      <BurstMark className="brand-mark" />
       <img className="brand-wordmark" src={src} alt={chrome.logoAlt} />
     </span>
   );

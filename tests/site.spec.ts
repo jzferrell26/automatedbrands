@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
@@ -82,11 +83,14 @@ test("rendered copy has no banned brands, offices, prices, or dash characters", 
   expect(source).not.toMatch(banned);
   expect(source).not.toMatch(dash);
   expect(source).not.toMatch(/COPY: pending Rio/);
+  expect(source).not.toContain("[CONFIRM");
   expect(source).toContain("hiddenWork");
   expect(source).toContain("Momentum Builder App");
   expect(source).not.toMatch(/Zara Hair Studio|Ferrell Home Loans|zarahairstudio|ferrellhomeloans/i);
   for (const route of routes) {
     await page.goto(route, { waitUntil: "networkidle" });
+    const html = await page.content();
+    expect(html, route).not.toContain("[CONFIRM");
     const text = await page.locator("body").innerText();
     expect(text, route).not.toMatch(banned);
     expect(text, route).not.toMatch(dash);
@@ -97,9 +101,26 @@ test("rendered copy has no banned brands, offices, prices, or dash characters", 
   }
 });
 
+test("open CONFIRM items stay in the ledger and block a main release", () => {
+  const markdown = readFileSync("docs/confirm-items.md", "utf8");
+  expect(markdown).toContain("## Open");
+  const preview = spawnSync(process.execPath, ["scripts/confirm-gate.mjs"], { encoding: "utf8" });
+  expect(preview.status, preview.stderr || preview.stdout).toBe(0);
+  const result = JSON.parse(preview.stdout);
+  const onMain = process.env.GITHUB_REF === "refs/heads/main";
+  const enforced = spawnSync(process.execPath, ["scripts/confirm-gate.mjs", "--enforce"], { encoding: "utf8" });
+  if (onMain) {
+    expect(result.open, "Close every open item in docs/confirm-items.md before merging to main").toBe(0);
+    expect(enforced.status, enforced.stderr || enforced.stdout).toBe(0);
+  } else if (result.open > 0) {
+    expect(enforced.status, "The main release gate must fail while CONFIRM items remain open").not.toBe(0);
+  }
+});
+
 test("the Spotlight logo and tokens stay consistent", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
-  await expect(page.locator(".site-header .brand-mark")).toBeVisible();
+  await expect(page.locator(".site-header .brand-mark")).toHaveCount(0);
+  await expect(page.locator(".site-header .brand-wordmark")).toHaveCount(1);
   await expect(page.locator(".site-header .brand-wordmark")).toHaveAttribute("src", "/brand/wordmark-light.svg");
   const colors = await page.evaluate(() => {
     const css = getComputedStyle(document.documentElement);
@@ -154,9 +175,8 @@ test("/contact prepares an email-draft brief without submitting data", async ({ 
   expect(new URL(href!).searchParams.get("body")).toContain("QA Test Person");
   expect(new URL(href!).searchParams.get("body")).toContain("Example Company");
   expect(submissions).toEqual([]);
-  const calendarLink = page.getByRole("link", { name: /CONFIRM: calendar URL/ });
-  await expect(calendarLink).toHaveAttribute("href", "#");
-  await expect(calendarLink).toHaveAttribute("aria-disabled", "true");
+  const calendarLink = page.getByRole("link", { name: "Book a call" });
+  await expect(calendarLink).toHaveAttribute("href", "/contact#project-form");
   await expect(page.locator("#project-form")).not.toContainText("budget");
 });
 
