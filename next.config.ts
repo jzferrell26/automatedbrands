@@ -8,6 +8,14 @@ const nextConfig: NextConfig = {
     return [
       { source: "/partners/:path*", destination: "/", permanent: true },
       { source: "/build-with-us/:path*", destination: "/", permanent: true },
+      { source: "/personas", destination: "/ugc-content#ai-creators", permanent: true },
+      { source: "/personas/:path*", destination: "/ugc-content#ai-creators", permanent: true },
+      { source: "/waitlist", destination: "/contact", permanent: true },
+      { source: "/waitlist/:path*", destination: "/contact", permanent: true },
+      { source: "/packages", destination: "/contact", permanent: true },
+      { source: "/packages/:path*", destination: "/contact", permanent: true },
+      { source: "/pricing", destination: "/contact", permanent: true },
+      { source: "/pricing/:path*", destination: "/contact", permanent: true },
     ];
   },
   async headers() {

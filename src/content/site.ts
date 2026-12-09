@@ -1,6 +1,7 @@
 /**
- * All user-facing copy. Paste-ready strings from Rio Version 1.
+ * All user-facing copy. Paste-ready strings from Rio Version 2.
  * [CONFIRM: ...] markers stay visible for review. Do not invent replacements.
+ * FK NOTE lines and the NOTES BLOCK were not pasted.
  */
 
 export const brandName = "AutomatedBrands";
@@ -11,519 +12,501 @@ export const paidLinkDisclosure =
 export const meta = {
   titleTemplate: "%s | AutomatedBrands",
   home: {
-    title: "AutomatedBrands | Labeled AI Hosts for Courses and AI Tools",
-    description: "AutomatedBrands is building a team of fictional AI hosts for courses, AI tools and affiliate basics. Every host is labeled AI. No fake reviews or results.",
+    title: "AutomatedBrands | We Build Brands: Content and Websites",
+    description: "AutomatedBrands is a done-for-you brand team. We build your content and your website together. Every AI creator is clearly labeled as AI.",
   },
-  personas: {
-    title: "Meet the AI Hosts: Nora, Tessa, Maren, Leila | AutomatedBrands",
-    description: "Four fictional AI hosts, one topic each. See what each AI host does, what she never does and where she stands today. None is a real person.",
+  ugcContent: {
+    title: "UGC and AI Content, Made for Your Brand | AutomatedBrands",
+    description: "Short UGC-style videos for TikTok, Reels and Shorts. Made with clearly labeled AI creators, your own footage, or both. You approve every batch.",
   },
-  waitlist: {
-    title: "Persona Kit Waitlist for Labeled AI Hosts | AutomatedBrands",
-    description: "Join the Persona Kit waitlist. No sale, no price, no payment. A planned set of checklists for building one labeled AI host for your business.",
+  webDesign: {
+    title: "Web Design That Matches Your Content | AutomatedBrands",
+    description: "Defined-scope websites with brand voice and copy support, built to sit alongside your content. Optional monthly Site Care. Start a project.",
+  },
+  work: {
+    title: "Work: Real Projects, Plainly Described | AutomatedBrands",
+    description: "Real projects, described by what was built. No invented results, no borrowed logos. See the work AutomatedBrands shows today.",
+  },
+  howItWorks: {
+    title: "How It Works: Brief, Plan, Build, Approve | AutomatedBrands",
+    description: "Four steps from brief to launch. You approve every piece before it goes live, and every AI creator is labeled as AI.",
+  },
+  contact: {
+    title: "Start a Project | AutomatedBrands",
+    description: "Tell AutomatedBrands what you need: content, a website or both. A short brief, then a call. No promises of results, leads or sales.",
   },
   disclosure: {
-    title: "AI Host and Paid Link Disclosure | AutomatedBrands",
-    description: "How AutomatedBrands labels its AI hosts, paid links and its own courses. Every host is AI-generated. No fake reviews and no results claims.",
+    title: "Disclosure: AI Creators and Paid Links | AutomatedBrands",
+    description: "How AutomatedBrands labels AI creators and paid links, why AI creators never give reviews, and how we handle the details you send us.",
   },
 };
 
 export const og = {
   home: {
     kicker: "AUTOMATEDBRANDS",
-    headline: "AI hosts. Labeled AI.",
-    support: "Courses. AI tools. Affiliate basics. No fake people.",
-    footer: "Every host is AI-generated. Not a real person.",
-    alt: "AutomatedBrands. AI hosts, labeled AI. Every host is AI-generated and not a real person.",
+    headline: "We Build Brands!",
+    support: "Content and a website, built together.",
+    alt: "AutomatedBrands. We Build Brands! Content and a website, built together.",
   },
-  personas: {
+  ugcContent: {
     kicker: "AUTOMATEDBRANDS",
-    headline: "Meet the AI hosts.",
-    support: "Four fictional hosts. One topic each. All labeled AI.",
-    footer: "Every host is AI-generated. Not a real person.",
-    alt: "Meet the AutomatedBrands AI hosts. All four are fictional, AI-generated and labeled.",
+    headline: "Short videos, approved by you.",
+    support: "Every AI creator is labeled as AI.",
+    alt: "AutomatedBrands content. Short videos approved by you, with every AI creator labeled as AI.",
   },
-  waitlist: {
+  webDesign: {
     kicker: "AUTOMATEDBRANDS",
-    headline: "Persona Kit waitlist.",
-    support: "No sale. No price. No payment.",
-    footer: "Every host is AI-generated. Not a real person.",
-    alt: "AutomatedBrands Persona Kit waitlist. No sale, no price, no payment.",
+    headline: "A website that matches your content.",
+    support: "Defined scope. Your brand voice.",
+    alt: "AutomatedBrands web design. A website that matches your content.",
+  },
+  work: {
+    kicker: "AUTOMATEDBRANDS",
+    headline: "Work, plainly described.",
+    support: "What was built. No invented results.",
+    alt: "AutomatedBrands work. Real projects described by what was built.",
+  },
+  howItWorks: {
+    kicker: "AUTOMATEDBRANDS",
+    headline: "Brief. Plan. Build. Approve.",
+    support: "You approve every piece.",
+    alt: "AutomatedBrands process. Brief, plan, build, approve.",
+  },
+  contact: {
+    kicker: "AUTOMATEDBRANDS",
+    headline: "Start a project.",
+    support: "Content, a website or both.",
+    alt: "Start a project with AutomatedBrands. Content, a website or both.",
   },
   disclosure: {
     kicker: "AUTOMATEDBRANDS",
     headline: "Disclosure, in plain words.",
-    support: "AI hosts. Paid links. No fake reviews.",
-    footer: "Every host is AI-generated. Not a real person.",
-    alt: "AutomatedBrands disclosure. AI hosts are labeled, paid links are marked and no host gives reviews.",
+    support: "AI creators labeled. Paid links marked.",
+    alt: "AutomatedBrands disclosure. AI creators are labeled and paid links are marked.",
   },
 };
 
 export const chrome = {
   skipToContent: "Skip to content",
   homeAria: "AutomatedBrands home",
-  openNav: "Open navigation",
-  closeNav: "Close navigation",
+  openNav: "Open menu",
+  closeNav: "Close menu",
   primaryNavAria: "Primary navigation",
   mobileNavAria: "Mobile navigation",
   noJsNavAria: "Navigation without JavaScript",
-};
-
-export const strip = {
-  text: "Every host on this site is AI-generated. Not a real person. Always labeled.",
-  link: "How we label",
-  href: "/disclosure",
+  logoAlt: "AutomatedBrands",
 };
 
 export const nav = {
   links: [
-    { label: "AI hosts", href: "/personas" },
-    { label: "Waitlist", href: "/waitlist" },
-    { label: "Disclosure", href: "/disclosure" },
+    { label: "Content", href: "/ugc-content" },
+    { label: "Web Design", href: "/web-design" },
+    { label: "Work", href: "/work" },
+    { label: "How It Works", href: "/how-it-works" },
   ],
-  cta: { label: "Join the waitlist", href: "/waitlist" },
+  cta: { label: "Start a project", href: "/contact" },
+};
+
+export const cta = {
+  primary: { label: "Start a project", href: "/contact" },
+  secondary: { label: "Get a brand audit", href: "/contact?service=audit" },
 };
 
 export const footer = {
-  line1: "AutomatedBrands",
-  line2: "Founded by Jonathan Ferrell.",
-  line3: "Every host on this site is a fictional, AI-generated persona. Not a real person.",
-  line4: paidLinkDisclosure,
-  line5: "This line marks any paid link that ever appears on a post or page. No host has a paid link today.",
+  brandLine: "AutomatedBrands. Content and websites, built together.",
+  founded: "Founded by Jonathan Ferrell.",
   links: [
-    { label: "AI hosts", href: "/personas" },
-    { label: "Persona Kit waitlist", href: "/waitlist" },
+    { label: "Content", href: "/ugc-content" },
+    { label: "Web Design", href: "/web-design" },
+    { label: "Work", href: "/work" },
+    { label: "How It Works", href: "/how-it-works" },
+    { label: "Contact", href: "/contact" },
     { label: "Disclosure", href: "/disclosure" },
   ],
-  privacy: "Privacy [CONFIRM: privacy page and link]",
   contact: "[CONFIRM: contact email]",
-  copyright: "© 2026 AutomatedBrands. [CONFIRM: legal entity name]",
+  copyright: "© 2026 AutomatedBrands. [CONFIRM: legal entity]",
 };
 
-export const personas = {
-  aiBadge: "AI-generated host. Not a real person.",
+export const calendar = {
+  url: "",
+  label: "Pick a time for a call [CONFIRM: calendar URL]",
+};
+
+export const creators = {
+  aiBadge: "AI-generated creator. Fictional character.",
   items: [
     {
       id: "nora",
       name: "Nora",
       topic: "Courses",
       status: "pilot" as const,
-      statusLabel: "Pilot host, planned",
-      homeLine: "Explains courses and says who each one is not for.",
-      homeLink: "See Nora's full card (AI host)",
-      audience: "Operators and agency owners who know they need AI but have no system, and are deciding which course fits.",
-      does: "Explains what a course covers, who it fits and who it does not. Asks one question in every video. Stays honest about who should skip a course.",
-      never: "Says she took, finished or loved a course. Reads or retells a student's words. Quotes results, reviews or income. Uses a countdown that is not real.",
-      doesLabel: "What AI host Nora does",
-      neverLabel: "What she never does",
-      knowThis: "AI host Nora points to courses sold by the team behind AutomatedBrands. When she does, the video says: AutomatedBrands is made by the team that sells this course. [CONFIRM: own-product line wording and course names]",
-      note: "One of two hosts planned for a 30-day pilot. [CONFIRM: Jonathan has approved Nora and Tessa for the pilot]",
+      statusLabel: "Pilot creator, planned [CONFIRM: statuses]",
+      line: "Explains courses and says plainly who each one is not for.",
+      note: "",
     },
     {
       id: "tessa",
       name: "Tessa",
       topic: "AI tools and engagement",
       status: "pilot" as const,
-      statusLabel: "Pilot host, planned",
-      homeLine: "One AI tool, one real screen recording, one question for you.",
-      homeLink: "See Tessa's full card (AI host)",
-      audience: "Curious small-business owners who scroll for one quick, usable idea.",
-      does: "Shows one AI tool at a time with a real screen recording. Runs polls. Sorts myth from fact with a dated source on screen. Turns each video into a question you can answer in the comments.",
-      never: "Says she tried, tested or loves a tool. Names a favorite. Invents comments or plants questions. Pretends someone is typing live.",
-      doesLabel: "What AI host Tessa does",
-      neverLabel: "What she never does",
-      knowThis: "When a host's account answers comments, the replies are written by people on the team and signed \"AutomatedBrands team.\" [CONFIRM: applies to every host]",
-      note: "One of two hosts planned for a 30-day pilot. [CONFIRM: pilot approval, same as Nora]",
+      statusLabel: "Pilot creator, planned",
+      line: "Shows one AI tool at a time and turns it into a question for viewers.",
+      note: "",
     },
     {
       id: "maren",
       name: "Maren",
       topic: "CRM and automation explainers",
       status: "pending" as const,
-      statusLabel: "Pending. Not active.",
-      homeLine: "On hold until the platform she explains answers in writing.",
-      homeLink: "See Maren's full card (AI host)",
-      audience: "Agency owners and small-business owners who are new to a CRM and automation platform or comparing options.",
-      does: "Explain what a feature does and how to set it up, from the platform's own documentation or a real recording by the team, with the page and date on screen.",
-      never: "Say she uses the platform. Give an opinion as a user. Claim results, revenue or time saved. Offer discounts or bonuses.",
-      doesLabel: "What AI host Maren will do, once approved",
-      neverLabel: "What she will never do",
-      knowThis: "She stays off until the platform she explains confirms in writing that an AI-labeled host may promote its partner program. Until then she has no posts and no links. [CONFIRM: say this publicly, and keep the platform unnamed]",
-      note: "If a link that pays AutomatedBrands is ever attached to her content, it will carry this line: Paid link. AutomatedBrands earns a commission if you buy through it.",
+      statusLabel: "On hold. Not active.",
+      line: "Waits for the platform she explains to confirm in writing. No posts and no links until then. [CONFIRM: Maren wording]",
+      note: "",
     },
     {
       id: "leila",
       name: "Leila",
       topic: "Affiliate marketing basics",
       status: "backup" as const,
-      statusLabel: "Backup host",
-      homeLine: "Reads the fine print so you do not have to guess.",
-      homeLink: "See Leila's full card (AI host)",
-      audience: "Freelancers, creators and side-hustlers weighing affiliate programs, and affiliates who have never read the terms.",
-      does: "Explains in general how affiliate payouts work, what a disclosure is and how to read a program's terms, with the page and date on screen. She says it is general information, not legal advice.",
-      never: "Says she earns, earned or will earn money. Shows payouts, dashboards or earnings. Talks about passive income. Acts as a lawyer or says a specific post is compliant.",
-      doesLabel: "What AI host Leila does",
-      neverLabel: "What she never does",
-      knowThis: "A backup. She can step in as the second pilot host if the plan changes. Nothing is scheduled.",
+      statusLabel: "Backup creator",
+      line: "Explains how affiliate programs work and how to read the terms.",
       note: "",
     },
   ],
 };
 
-export type Persona = (typeof personas.items)[number];
+export type Creator = (typeof creators.items)[number];
 
 export const home = {
   hero: {
-    eyebrow: "AutomatedBrands",
-    title: "AI hosts. Labeled AI. Every single time.",
-    subhead: "AutomatedBrands is building a small team of fictional AI hosts for short, creator-style videos about courses, AI tools and affiliate basics. They never pose as real people. They never fake a review. They never claim a result.",
-    primary: { label: "Join the Persona Kit waitlist", href: "/waitlist" },
-    secondary: { label: "Meet the AI hosts", href: "/personas" },
-    status: "In preparation. No host accounts are live yet. [CONFIRM: OK to state this publicly, and who updates it at launch?]",
+    title: "We Build Brands!",
+    subhead: "Content and a website, built together. Every AI creator is clearly labeled as AI. You approve every piece before it goes live.",
+    primary: cta.primary,
+    secondary: cta.secondary,
   },
-  whatWeMake: {
-    title: "What the AI hosts will cover",
-    intro: "AutomatedBrands is building short, creator-style videos hosted by fictional AI personas. Each host owns one topic: courses, AI tools, CRM and automation, or affiliate basics. Every video carries its AI label, and every claim comes with a real source or a real screen recording.",
-    items: [
+  services: {
+    title: "What we build",
+    rows: [
       {
-        title: "Courses",
-        copy: "AI host Nora explains courses sold by the team behind AutomatedBrands. Who each one fits. Who it does not. [CONFIRM: course names, if Jonathan wants them listed]",
+        name: "Brand Audit [CONFIRM: track names]",
+        line: "We review your site, socials and content. You get a short recorded walkthrough, three content ideas and a one-page plan.",
+        href: "/contact?service=audit",
+        linkLabel: "Get a brand audit",
       },
       {
-        title: "AI tools and engagement",
-        copy: "AI host Tessa shows one AI tool at a time, runs polls and sorts myth from fact, with the source on screen.",
+        name: "Content Engine",
+        line: "A monthly batch of short videos, with scripts and hook variants. Labeled AI creators, your own footage, or both. You approve each batch.",
+        href: "/ugc-content",
+        linkLabel: "See content",
       },
       {
-        title: "CRM and automation explainers",
-        copy: "AI host Maren explains how CRM and automation features work. She sticks to the platform's own documentation. On hold. Not active.",
+        name: "Site Build and Site Care",
+        line: "A website built to a defined scope, with brand voice and copy support. Optional monthly care for hosting, updates and a check-in.",
+        href: "/web-design",
+        linkLabel: "See web design",
       },
       {
-        title: "Affiliate basics",
-        copy: "AI host Leila explains how affiliate programs work in general and how to read the fine print. Backup host.",
+        name: "Brand Build",
+        line: "Site Build and Content Engine under one kickoff and one shared calendar, with a quarterly refresh.",
+        href: "/contact?service=both",
+        linkLabel: "Ask about Brand Build",
+      },
+      {
+        name: "Brand Club",
+        line: "A hook bank, script and clip templates, a label checklist and a monthly group call. For brands that want to do some of it themselves.",
+        href: "/contact",
+        linkLabel: "Ask about Brand Club",
       },
     ],
-    neverTitle: "What the AI hosts will never do",
-    never: [
-      "Say they used, tried or loved a product.",
-      "Give a review, a testimonial or a result.",
-      "Promise income, leads or sales.",
-      "Pose as a real person or a credentialed expert.",
-      "Hide or delete a comment that calls them AI.",
-    ],
   },
-  personaSection: {
-    title: "Meet the AI hosts",
-    intro: "Four fictional AI hosts. One topic each. Each card says what she does, what she never does and where she stands today.",
-    button: "See all four AI hosts",
-    href: "/personas",
+  selectedWork: {
+    title: "Selected work",
+    moreLabel: "See all work",
+    moreHref: "/work",
   },
   howItWorks: {
-    title: "How every AI host video gets made",
-    intro: "Six steps. The same six for every host. None of them is skipped.",
+    title: "How it works",
+    moreLabel: "See the full process",
+    moreHref: "/how-it-works",
     steps: [
-      {
-        title: "Pick the topic",
-        copy: "Each host owns one topic. A person on the team chooses the angles before anything is written.",
-      },
-      {
-        title: "Write for a presenter",
-        copy: "Scripts are written for a presenter, not a customer. A host explains, shows and asks. She never says \"I used it.\"",
-      },
-      {
-        title: "Build the host from words",
-        copy: "Each host has one fixed look, described in words. No real person's photo is used as a reference.",
-      },
-      {
-        title: "Show real proof",
-        copy: "Every video includes something real on screen: a screen recording, a source or a terms page, with the date.",
-      },
-      {
-        title: "Label it everywhere",
-        copy: "The AI label goes in the video, the bio, the caption and the platform's AI setting.",
-      },
-      {
-        title: "A person signs off",
-        copy: "Nothing goes out until a person on the team checks the label, the sources, the claims and any paid-link line.",
-      },
+      { label: "Brief", copy: "Tell us what you need and what you want it to do." },
+      { label: "Plan", copy: "We review what you have and send a plan for your content, your site or both." },
+      { label: "Build", copy: "We write, edit and design. Every AI creator is labeled as AI." },
+      { label: "Approve", copy: "You approve every piece before it goes live." },
     ],
-    closing: "No fake engagement either. Hosts never like, reply to or tag each other, and comments come from real people.",
   },
-  waitlistCta: {
-    title: "Want your own labeled AI host? Join the Persona Kit waitlist.",
-    intro: "The Persona Kit is a planned set of checklists and worksheets for building one labeled AI host for your business. It is not for sale. There is no price and nothing to buy. The waitlist shows whether anyone wants it. [CONFIRM: Kit description approved for public, license check still open]",
-    body: "Joining takes your first name, your email and your business type. That is all.",
-    pushAway: "If you want a promise of leads or sales, skip this. Nobody can honestly make one.",
-    button: "Join the Persona Kit waitlist",
-    href: "/waitlist",
-  },
-  personaTeams: {
-    title: "Persona teams for your business",
-    intro: "Some businesses want AI hosts of their own. AutomatedBrands is exploring a labeled AI host team that explains a business's offers and answers common questions in short videos. It is not open yet. Nothing is for sale, and no price exists. [CONFIRM: promise wording approved for public]",
-    line2: "It will not promise you leads, sales or income. Every host would be labeled AI.",
-    line3: "Not open to mortgage or real estate businesses right now. [CONFIRM: say this publicly?]",
-    button: "Tell us about your business",
-    href: "#business-form",
-    microcopy: "A note, not an order. Nothing is for sale yet.",
-  },
-  disclosure: {
-    title: "Disclosure, in plain words",
-    items: [
-      {
-        title: "AI hosts",
-        text: "Every host on this site is a fictional, AI-generated persona. None is a real person.",
-      },
-      {
-        title: "Paid links",
-        text: "If a post or page ever carries a link that pays AutomatedBrands, it says:",
-        paidLine: paidLinkDisclosure,
-        small: "No host has a paid link today.",
-      },
-      {
-        title: "Our own courses",
-        text: "When an AI host points to a course sold by the team behind AutomatedBrands, the video says so: AutomatedBrands is made by the team that sells this course. [CONFIRM: own-product line wording]",
-      },
-      {
-        title: "No testimonials from hosts",
-        text: "A fictional host has no experience to report. She never gives a review, a testimonial or a result.",
-      },
-    ],
-    more: "Read the full disclosure",
-    href: "/disclosure",
-  },
-  faq: {
-    title: "Questions people ask",
-    items: [
-      {
-        question: "What is AutomatedBrands?",
-        answer: "AutomatedBrands is a company building a small team of fictional AI hosts for short, creator-style videos. Each host covers one topic, such as courses, AI tools, CRM and automation, or affiliate basics. Every host is labeled AI everywhere she appears. Founded by Jonathan Ferrell.",
-      },
-      {
-        question: "Are the hosts real people?",
-        answer: "No. Every host is a fictional, AI-generated persona. None is a real person, and none is built from a real person's photo. Each one says so near the start of every video, in the profile bio, in the caption and in the platform's AI label setting where one exists.",
-      },
-      {
-        question: "Do the AI hosts use the products they talk about?",
-        answer: "No. A host is a presenter, not a customer. She never says she used, tried, switched to or loves a product. She explains what a product does from its own documentation or a real screen recording, with the source and date on screen.",
-      },
-      {
-        question: "What does \"Paid link\" mean?",
-        answer: "If a post or page carries a link that pays AutomatedBrands when you buy, it says so in plain text. The line reads: \"Paid link. AutomatedBrands earns a commission if you buy through it.\" No host carries a paid link today.",
-      },
-      {
-        question: "Can I buy the Persona Kit?",
-        answer: "Not yet. The Persona Kit is a planned set of checklists and worksheets for building one labeled AI host. Right now there is only a waitlist. There is no price, no checkout and no payment form. Joining costs nothing and commits you to nothing.",
-      },
-      {
-        question: "Can my business get its own AI host team?",
-        answer: "Not yet. It is not open, and nothing is for sale. You can tell us about your business, and we will email you if that changes. Mortgage and real estate businesses are not being accepted right now. No one is promised leads or sales. [CONFIRM: say the exclusion publicly?]",
-      },
-      {
-        question: "Will AI hosts get me leads or sales?",
-        answer: "AutomatedBrands makes no such promise, and no one honestly can. A labeled AI host publishes explainer and engagement videos. Whether anyone watches, clicks or buys depends on many things outside our control. Be wary of any page that guarantees leads, sales or income from an AI host.",
-      },
-      {
-        question: "Are any AI host accounts live?",
-        answer: "No. AutomatedBrands is preparing its first hosts, and no host accounts or posts are live yet. When that changes, this site will list each host's real accounts. Until then, treat any account that claims to be an AutomatedBrands host with caution. [CONFIRM: update at launch]",
-      },
-    ],
+  closing: {
+    title: "Have a project in mind?",
+    primary: cta.primary,
   },
 };
 
-export const personasPage = {
-  title: "Meet the AI hosts. All four are labeled AI.",
-  intro: "AutomatedBrands is building four fictional AI hosts. Each one owns one topic and follows the same rules: she is labeled AI, she never claims personal experience, and every claim she makes comes with a real source or a real recording. None is a real person.",
-  status: "In preparation. No host accounts are live yet. [CONFIRM: same as landing]",
-  audienceLabel: "Who it is for",
-  knowThisLabel: "Know this",
-  whyHoldLabel: "Why she is on hold",
-  paidLinksLabel: "Paid links",
-  statusNoteLabel: "Status note",
-  pilotNoteLabel: "Pilot note",
-  rules: {
-    title: "The same rules for every AI host",
+export const ugcPage = {
+  hero: {
+    title: "Short videos. Approved by you before they go live.",
+    subhead: "UGC-style videos for TikTok, Reels and Shorts, made with clearly labeled AI creators, your own footage, or both.",
+    primary: { label: cta.primary.label, href: "/contact?service=content" },
+  },
+  whatWeMake: {
+    title: "What we make",
     items: [
-      "Labeled AI in every video, bio and caption.",
-      "Presenter voice only. No \"I used it\" and no \"in my experience.\"",
-      "No results, savings or income, spoken, shown or implied.",
-      "A real source or a real recording on screen, with the date.",
-      "Paid links carry this line: Paid link. AutomatedBrands earns a commission if you buy through it.",
-      "No fake engagement. Hosts never like, reply to or tag each other.",
+      { name: "Short videos", line: "Vertical videos built for TikTok, Instagram Reels and YouTube Shorts." },
+      { name: "Scripts and hooks", line: "Script and hook variants for every video, written in your brand voice." },
+      { name: "AI creator videos", line: "Videos presented by a labeled AI creator. The label is always on screen." },
+      { name: "Your footage, edited", line: "Send us your own clips. We cut them into short videos." },
     ],
-    disclosure: "Read the full disclosure",
+    under: "Delivered as a monthly batch. Each batch gets an approval round, and a monthly review keeps it on track. [CONFIRM: process promises]",
+  },
+  creators: {
+    title: "Meet our AI creators",
+    intro: "Four AI-generated creators. Each one is labeled as AI on its card and in any video it appears in.",
+    labeling: "Every AI creator is labeled as AI. None gives a review or claims a result.",
+    disclosureLabel: "Read the disclosure",
     disclosureHref: "/disclosure",
-    waitlist: "Join the Persona Kit waitlist",
-    waitlistHref: "/waitlist",
+  },
+  closing: {
+    title: "Ready for your first batch?",
+    primary: cta.primary,
+    secondary: cta.secondary,
   },
 };
 
-export const waitlistPage = {
-  title: "Join the Persona Kit waitlist.",
-  subhead: "A planned set of checklists and worksheets for building one labeled AI host for your business. Not for sale. No price. No payment. [CONFIRM: Kit description approved for public]",
-  status: "This is a waitlist only. Nothing is being sold.",
-  joiningTitle: "What you are joining",
-  joining: "The Persona Kit waitlist is a list, not a purchase. You give your first name, your email and your business type. We email you when there is real news about the Kit. We do not charge you, and we never ask for payment details here.",
-  plannedTitle: "What the Kit is planned to be",
-  planned: "Step-by-step checklists and worksheets for planning one labeled AI host: choosing a topic, writing a script that stays honest, and checking labels and claims before anything goes out. [CONFIRM: contents approved for public]",
-  skipTitle: "Who should skip it",
-  skip: [
-    "Anyone who wants a promise of leads, sales or income.",
-    "Anyone who wants to hide that a host is AI.",
-    "Mortgage and real estate businesses, for now. [CONFIRM: say this publicly?]",
+export const webPage = {
+  hero: {
+    title: "A website that matches your content.",
+    subhead: "Defined-scope websites, built in your brand voice and launched with support.",
+    primary: { label: cta.primary.label, href: "/contact?service=web" },
+  },
+  whatWeBuild: {
+    title: "What we build",
+    items: [
+      { name: "Websites", line: "The page count and revision rounds are set before we start." },
+      { name: "Landing pages and funnels", line: "Focused pages for one offer and one action." },
+      { name: "Brand voice and copy", line: "Copy support so the site sounds like your content." },
+      { name: "Launch support", line: "We help you get it live and check it once it is." },
+    ],
+    care: "Optional Site Care: monthly hosting, updates and a check-in. [CONFIRM: process promises]",
+  },
+  work: {
+    title: "Web design work",
+    moreLabel: "See all work",
+    moreHref: "/work",
+  },
+  closing: {
+    title: "Need a site that fits?",
+    primary: cta.primary,
+    secondary: cta.secondary,
+  },
+};
+
+export const workPage = {
+  title: "Work",
+  intro: "Real projects, described by what was built. This page shows one today.",
+  liveLabel: "Visit the live site [CONFIRM: work card details and link]",
+  closing: {
+    title: "Want your project on this page?",
+    primary: cta.primary,
+  },
+};
+
+export const visibleWork = [
+  {
+    id: "jonathanferrell",
+    category: "Personal brand website",
+    name: "jonathanferrell.com",
+    bullets: [
+      "Home, About, Speaking, Services, Work and Contact pages in one site",
+      "A Speaking page with event photos",
+      "A questions section on the home page",
+    ],
+    href: "https://jonathanferrell.com",
+    linkLabel: "Visit the live site [CONFIRM: work card details and link]",
+  },
+] as const;
+
+/**
+ * Hidden until Jonathan confirms naming clients. Not rendered on any page.
+ * Two held candidates from the brief are omitted entirely (salon 404, and a
+ * mortgage site that also 404s).
+ */
+export const hiddenWork = [
+  // [CONFIRM: can /work show Cuantico work?]
+  {
+    id: "momentum-builder",
+    category: "Event app",
+    name: "Momentum Builder App",
+    note: "Cuantico client. Hidden pending Jonathan OK to name the client.",
+    href: "https://event-beast.vercel.app",
+  },
+  {
+    id: "quote-engine",
+    category: "Private app",
+    name: "Quote Engine",
+    note: "Private client mortgage quoting application. Hidden pending Jonathan OK. Probably not showable.",
+    href: "",
+  },
+  {
+    id: "dscr-empire",
+    category: "Mortgage site",
+    name: "DSCR Empire",
+    note: "Park Cities Lending mortgage site. Hidden pending Jonathan OK. Mortgage guardrails apply.",
+    href: "https://dscrempire.com",
+  },
+  {
+    id: "level-up-mortgage",
+    category: "Mortgage site",
+    name: "Level Up Mortgage Lending",
+    note: "Park Cities Lending mortgage site. Hidden pending Jonathan OK. Do not use a hero screenshot. Rate trigger language on the live site.",
+    href: "https://levelupmtglending.com",
+  },
+  {
+    id: "ten-min-heloc",
+    category: "Mortgage site",
+    name: "10MinHELOC",
+    note: "Park Cities Lending HELOC site. Hidden pending Jonathan OK. Mortgage guardrails apply.",
+    href: "https://www.10minheloc.com",
+  },
+] as const;
+
+export const howPage = {
+  title: "How it works",
+  intro: "Four steps. You approve every piece before it goes live.",
+  steps: [
+    { label: "Brief", copy: "Send a short brief: what you need, who you are and what you want it to do." },
+    { label: "Plan", copy: "We review what you already have and send a plan for your content, your site or both." },
+    { label: "Build", copy: "We write, edit and design. Every AI creator is labeled as AI." },
+    { label: "Approve", copy: "You approve every piece before it goes live. Nothing publishes without your yes." },
   ],
-  nextTitle: "What happens next",
-  next: "Nothing, until there is something real to tell you. When there is, you get one email. You can unsubscribe from it any time.",
-  smallPrint: "Every AI host mentioned on this site is a fictional, AI-generated persona. Paid link line, if one ever applies: Paid link. AutomatedBrands earns a commission if you buy through it.",
+  after: {
+    title: "What happens after you book",
+    lines: [
+      "We review your site, your socials and any content you already have.",
+      "The call covers what you need, what we would build and how we would work together.",
+      "What we do not promise: results, leads or sales. We build the content and the site. What happens after they go live depends on your market and your offer.",
+    ],
+  },
+  closing: {
+    title: "Ready to send your brief?",
+    primary: cta.primary,
+  },
+};
+
+export const contactPage = {
+  title: "Start a project",
+  intro: "Five short questions. Tell us what you need and we will take it from there.",
+  emailLine: "Prefer email? Write to [CONFIRM: contact email].",
 };
 
 export const disclosurePage = {
-  title: "Disclosure: AI hosts, paid links and who is behind this.",
-  intro: "AutomatedBrands is building fictional AI hosts for short videos. This page lists the rules every host follows. Every host is labeled AI. No host gives a review or claims a result. Any paid link is marked in plain text. Founded by Jonathan Ferrell.",
-  updated: "This page describes AutomatedBrands' own rules. It is not legal advice. Last updated: [CONFIRM: date at publish]",
+  title: "Disclosure",
+  intro: "",
+  updated: "[CONFIRM: date at publish]",
   sections: [
     {
-      title: "Every host is AI",
-      text: "Every host on this site is a fictional, AI-generated persona. None is a real person, and none is built from a real person's photo. The label appears:",
-      list: [
-        "In the video, near the start.",
-        "In the profile bio.",
-        "In the caption.",
-        "In the platform's AI-content setting, wherever one exists.",
-      ],
-      line: "The four hosts are Nora, Tessa, Maren and Leila. All four are AI-generated hosts.",
+      title: "AI creators are labeled AI",
+      text: "The creators in our showcase, AI creators Nora, Tessa, Maren and Leila, are fictional, AI-generated characters. None is a real person. Each is labeled as AI on its card and in any video it appears in. An AI creator never says she used a product and never claims a result. Maren is on hold and not active. When an AI creator points to a course sold by the team behind AutomatedBrands, the video says: AutomatedBrands is made by the team that sells this course. [CONFIRM: counsel review, own-product line]",
     },
     {
       title: "Paid links",
-      text: "If a post or page carries a link that pays AutomatedBrands when you buy, it carries this line, in plain text:",
+      text: "",
       paidLine: paidLinkDisclosure,
-      after: "No host carries a paid link today. The host who would explain a partner program, AI host Maren, is on hold.",
+      after: "No paid link appears on this site today. If one ever does, this line sits next to it.",
     },
     {
-      title: "Courses sold by the team behind AutomatedBrands",
-      text: "Some hosts point to courses sold by the same team that makes AutomatedBrands. When one does, the video says: AutomatedBrands is made by the team that sells this course. That is an own-product line, not a paid-link line. [CONFIRM: own-product line wording]",
+      title: "No fake reviews",
+      text: "AI creators never give reviews or testimonials. A fictional character has no experience to report. If we ever show a customer's words, they will be that customer's own, shown with written permission and with any connection to us stated next to them. This site shows none today.",
     },
     {
-      title: "No testimonials from AI hosts",
-      text: "A fictional host has no experience to report. She never gives a review, a testimonial or a result. This site shows no customer testimonials and no results today. If it ever does, the words will be the customer's own, shown with written permission, with any connection to AutomatedBrands stated next to them.",
+      title: "Form information",
+      text: "The project brief form asks for your name, email, business details and goal. We use them only to reply about your project. We do not sell them. [CONFIRM: privacy page]",
     },
     {
-      title: "What an AI host never does",
-      list: [
-        "Says she used, tried, switched to or loves a product.",
-        "Claims income, savings, time saved, leads or sales.",
-        "Poses as a real person, an employee or a credentialed expert.",
-        "Likes, replies to or tags another AI host.",
-        "Hides or deletes a reply that says she is AI.",
-      ],
-    },
-    {
-      title: "Comments and replies",
-      text: "When a host's account answers a comment, the reply is written by a person on the team and signed \"AutomatedBrands team.\" A host never pretends someone is typing live. [CONFIRM: applies to every host]",
-    },
-    {
-      title: "Who is behind AutomatedBrands",
-      text: "Founded by Jonathan Ferrell.",
-    },
-    {
-      title: "Corrections and questions",
-      text: "See a label missing or a claim that does not hold up? Tell us at [CONFIRM: contact email] and we will fix it.",
+      title: "Corrections",
+      text: "See a missing label or a claim that does not hold up? Write to [CONFIRM: contact email] and we will fix it.",
     },
   ],
 };
 
 export const notFound = {
   title: "That page is not here.",
-  body: "It may have moved, or it may never have existed. The AI hosts and the Persona Kit waitlist are still easy to find.",
-  hosts: "Meet the AI hosts",
-  hostsHref: "/personas",
+  body: "It may have moved. Here are two ways back.",
   home: "Go to the home page",
   homeHref: "/",
+  project: "Start a project",
+  projectHref: "/contact",
 };
 
-export const businessTypes = [
-  "Course or coaching",
-  "Agency or consultancy",
-  "Software or online tool",
-  "Local service business",
-  "Online store or product brand",
-  "Something else",
-  "Mortgage or lending",
-  "Real estate",
+export const serviceOptions = [
+  { value: "content", label: "Content" },
+  { value: "web", label: "Website" },
+  { value: "both", label: "Both" },
+  { value: "audit", label: "Brand audit" },
+  { value: "unsure", label: "Not sure yet" },
 ] as const;
 
-export const restrictedTypes = ["Mortgage or lending", "Real estate"] as const;
+export const aiComfortOptions = [
+  "Yes",
+  "Only our own footage",
+  "Not sure",
+] as const;
 
 export const forms = {
-  waitlist: {
-    kind: "waitlist" as const,
-    heading: "Join the Persona Kit waitlist",
-    intro: "First name, email, business type. No payment. No price. Nothing for sale.",
-    nameLabel: "First name",
-    namePlaceholder: "Your first name",
-    nameError: "Add your first name.",
-    emailLabel: "Email",
-    emailPlaceholder: "you@yourbusiness.com",
-    emailError: "Enter a valid email address, like name@company.com.",
-    typeLabel: "What kind of business do you run?",
-    typePlaceholder: "Choose one",
-    typeConfirm: "[CONFIRM: option list]",
-    typeError: "Choose the option that fits your business best.",
-    consent: "Yes, email me about the Persona Kit waitlist. I can unsubscribe any time.",
-    consentError: "Tick the box so we know it is okay to email you.",
-    privacy: "We use your details only to tell you about the Persona Kit. We do not sell them. [CONFIRM: true, and privacy page link]",
-    submit: "Prepare my email",
-    restrictedNotice: "Thanks for being straight with us. AutomatedBrands is not taking mortgage or real estate businesses right now, so we cannot add you to this list. [CONFIRM: block the submit, or accept and hold quietly?]",
-    confirmation: "Your message is ready, [first name]. Nothing has been sent or saved yet. Open the draft in your email app and press send to join the list.",
-    openDraft: "Open email draft",
-  },
-  inquiry: {
-    kind: "inquiry" as const,
-    heading: "Tell us about your business",
-    intro: "A few details. This is a note, not an order and not a quote. Nothing is for sale yet, and there is no price.",
+  project: {
+    kind: "project" as const,
+    heading: "Your project brief",
+    intro: "",
+    needLabel: "What do you need?",
+    needPlaceholder: "Choose one",
+    needConfirm: "[CONFIRM: track names]",
+    needError: "Choose the option that fits best.",
+    companyLabel: "Business name and website",
+    companyPlaceholder: "Your business name and web address",
+    companyError: "Add your business name.",
     nameLabel: "Your name",
     namePlaceholder: "First and last name",
     nameError: "Add your name.",
-    emailLabel: "Work email",
+    emailLabel: "Email",
     emailPlaceholder: "you@yourbusiness.com",
     emailError: "Enter a valid email address, like name@company.com.",
-    companyLabel: "Business name or website (optional)",
-    companyPlaceholder: "Your business name or web address",
-    typeLabel: "What kind of business is it?",
-    typePlaceholder: "Choose one",
-    typeConfirm: "[CONFIRM: option list]",
-    typeError: "Choose the option that fits your business best.",
-    detailLabel: "What would you want an AI host to explain?",
-    detailPlaceholder: "An offer, a process, or the questions your customers keep asking",
-    detailHint: "Keep it at the business level. Please do not include customer details or anything confidential.",
-    detailError: "Tell us a little more, at least 20 characters.",
-    extraLabel: "Anything else we should know? (optional)",
-    extraPlaceholder: "Timing, tools you use, rules your industry has",
-    consent: "Yes, email me about this. I can unsubscribe any time.",
+    goalLabel: "Your main goal, in one sentence",
+    goalPlaceholder: "What should this project do for your brand?",
+    goalError: "Add one sentence about your goal, at least 20 characters.",
+    aiLabel: "Are you comfortable with AI creators that are clearly labeled as AI?",
+    aiPlaceholder: "Choose one",
+    aiError: "Choose one so we can plan the right way.",
+    consent: "Yes, you can email me about this project. I can unsubscribe any time.",
     consentError: "Tick the box so we know it is okay to email you.",
-    privacy: "We use your details only to reply about this. We do not sell them. [CONFIRM: true, and privacy page link]",
+    privacy: "We use your details only to reply about your project. We do not sell them. [CONFIRM: privacy page]",
     submit: "Prepare my email",
-    restrictedNotice: "Thanks for being straight with us. AutomatedBrands is not taking mortgage or real estate businesses right now. [CONFIRM: block the submit, or accept and hold quietly?]",
+    sending: "Sending",
+    failure: "Something went wrong and your brief was not sent. Please try again in a minute.",
     confirmation: "Your message is ready, [first name]. Nothing has been sent yet. Open the draft in your email app and press send.",
     openDraft: "Open email draft",
   },
 };
 
 export const emailCopy = {
-  waitlistSubject: "AutomatedBrands waitlist",
-  inquirySubject: "AutomatedBrands persona team inquiry",
+  projectSubject: "AutomatedBrands project brief",
   greeting: "Hi Jonathan,",
-  waitlistIntent: "I would like to join the AutomatedBrands Persona Kit waitlist.",
-  inquiryIntent: "I would like to inquire about a persona team for my business.",
+  projectIntent: "I would like to start a project with AutomatedBrands.",
   nameLabel: "Name:",
   emailLabel: "Email:",
-  companyLabel: "Business name or website:",
-  typeLabel: "Business type:",
-  detailLabel: "What would you want an AI host to explain?",
-  extraLabel: "Anything else:",
+  companyLabel: "Business name and website:",
+  needLabel: "What I need:",
+  goalLabel: "Main goal:",
+  aiLabel: "Labeled AI creators:",
   notProvided: "Not provided",
   preparedOn: "Prepared on the AutomatedBrands website.",
 };
 
-export const publicRoutes = ["/", "/personas", "/waitlist", "/disclosure"] as const;
+export const publicRoutes = [
+  "/",
+  "/ugc-content",
+  "/web-design",
+  "/work",
+  "/how-it-works",
+  "/contact",
+  "/disclosure",
+] as const;
 
 export const oldModelRoutes = [
   "/partners",
@@ -531,3 +514,7 @@ export const oldModelRoutes = [
   "/partners/opportunities",
   "/build-with-us",
 ] as const;
+
+export const droppedV1Routes = ["/personas", "/waitlist"] as const;
+
+export const safetyNetRoutes = ["/packages", "/pricing"] as const;

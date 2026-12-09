@@ -8,8 +8,8 @@ export default function NotFound() {
       <h1>{notFound.title}</h1>
       <p>{notFound.body}</p>
       <div className="hero-actions">
-        <Link href={notFound.hostsHref} className="button button-silver">{notFound.hosts} <Arrow /></Link>
-        <Link href={notFound.homeHref} className="text-link">{notFound.home} <Arrow diagonal /></Link>
+        <Link href={notFound.homeHref} className="button">{notFound.home} <Arrow /></Link>
+        <Link href={notFound.projectHref} className="text-link">{notFound.project} <Arrow diagonal /></Link>
       </div>
     </section>
   );

@@ -7,18 +7,14 @@ export function Footer() {
     <footer className="site-footer">
       <div className="container">
         <div className="footer-copy">
-          <Link href="/" aria-label={chrome.homeAria}><BrandLockup id="footer" /></Link>
-          <p>{footer.line1}</p>
-          <p>{footer.line2}</p>
-          <p>{footer.line3}</p>
-          <p>{footer.line4}</p>
-          <p className="footer-small">{footer.line5}</p>
+          <Link href="/" aria-label={chrome.homeAria}><BrandLockup variant="dark" /></Link>
+          <p>{footer.brandLine}</p>
+          <p>{footer.founded}</p>
         </div>
-        <nav className="footer-links" aria-label={footer.line1}>
+        <nav className="footer-links" aria-label={footer.brandLine}>
           {footer.links.map(link => (
             <Link key={link.href} href={link.href}>{link.label}</Link>
           ))}
-          <span>{footer.privacy}</span>
         </nav>
         <p className="footer-contact">{footer.contact}</p>
         <div className="footer-bottom">

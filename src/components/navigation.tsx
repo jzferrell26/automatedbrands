@@ -40,7 +40,7 @@ function NavigationMenu({ pathname }: { pathname: string }) {
     <header className="site-header" ref={header}>
       <div className="nav-inner container">
         <Link className="home-link" href="/" aria-label={chrome.homeAria} onClick={() => setOpen(false)}>
-          <BrandLockup id="header" />
+          <BrandLockup />
         </Link>
         <nav className="desktop-nav" aria-label={chrome.primaryNavAria}>
           {nav.links.map(link => (
@@ -51,7 +51,7 @@ function NavigationMenu({ pathname }: { pathname: string }) {
         </nav>
         <div className="nav-actions">
           <Link
-            className="button button-small button-silver"
+            className="button button-small"
             href={nav.cta.href}
             aria-current={pathname === nav.cta.href ? "page" : undefined}
             onClick={() => setOpen(false)}
@@ -71,13 +71,13 @@ function NavigationMenu({ pathname }: { pathname: string }) {
         </div>
       </div>
       <nav id="mobile-navigation" className="mobile-nav" aria-label={chrome.mobileNavAria} hidden={!open}>
-        {nav.links.map((link, i) => (
+        {nav.links.map(link => (
           <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>
-            <span className="mono">0{i + 1}</span>{link.label}<Arrow />
+            {link.label}<Arrow />
           </Link>
         ))}
         <Link href={nav.cta.href} onClick={() => setOpen(false)}>
-          <span className="mono">04</span>{nav.cta.label}<Arrow />
+          {nav.cta.label}<Arrow />
         </Link>
       </nav>
       <noscript><style>{`.menu-toggle { display: none !important; } .no-js-nav { display: flex !important; }`}</style></noscript>

@@ -8,8 +8,11 @@ export const contactEmail = "jonathan@jonathanferrell.com";
 
 const ogPath: Record<string, { url: string; alt: string }> = {
   "/": { url: "/opengraph-image", alt: og.home.alt },
-  "/personas": { url: "/personas/opengraph-image", alt: og.personas.alt },
-  "/waitlist": { url: "/waitlist/opengraph-image", alt: og.waitlist.alt },
+  "/ugc-content": { url: "/ugc-content/opengraph-image", alt: og.ugcContent.alt },
+  "/web-design": { url: "/web-design/opengraph-image", alt: og.webDesign.alt },
+  "/work": { url: "/work/opengraph-image", alt: og.work.alt },
+  "/how-it-works": { url: "/how-it-works/opengraph-image", alt: og.howItWorks.alt },
+  "/contact": { url: "/contact/opengraph-image", alt: og.contact.alt },
   "/disclosure": { url: "/disclosure/opengraph-image", alt: og.disclosure.alt },
 };
 

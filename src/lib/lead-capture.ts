@@ -1,15 +1,15 @@
 import { contactEmail } from "@/lib/site";
 import { emailCopy } from "@/content/site";
 
-export type LeadKind = "waitlist" | "inquiry";
+export type LeadKind = "project";
 
 export type LeadPayload = {
   name?: string;
   email?: string;
   company?: string;
-  businessType?: string;
-  detail?: string;
-  extra?: string;
+  need?: string;
+  goal?: string;
+  aiComfort?: string;
 };
 
 export type PreparedLead = {
@@ -19,35 +19,27 @@ export type PreparedLead = {
 };
 
 /**
- * Single submit adapter for waitlist and business-inquiry capture.
- * Swap this file later for a HighLevel form or webhook without changing pages.
+ * Single submit adapter for the project brief.
+ * Swap this file later for a real endpoint without changing pages.
  */
-export function prepareLead(kind: LeadKind, payload: LeadPayload = {}): PreparedLead {
-  const subject = kind === "waitlist" ? emailCopy.waitlistSubject : emailCopy.inquirySubject;
-  const hasContent = Boolean(payload.name || payload.email || payload.company || payload.businessType || payload.detail || payload.extra);
+export function prepareLead(_kind: LeadKind, payload: LeadPayload = {}): PreparedLead {
+  const subject = emailCopy.projectSubject;
+  const hasContent = Boolean(payload.name || payload.email || payload.company || payload.need || payload.goal || payload.aiComfort);
   const lines = [
     emailCopy.greeting,
     "",
-    kind === "waitlist" ? emailCopy.waitlistIntent : emailCopy.inquiryIntent,
+    emailCopy.projectIntent,
     "",
     `${emailCopy.nameLabel} ${payload.name?.trim() || emailCopy.notProvided}`,
     `${emailCopy.emailLabel} ${payload.email?.trim() || emailCopy.notProvided}`,
+    `${emailCopy.companyLabel} ${payload.company?.trim() || emailCopy.notProvided}`,
+    `${emailCopy.needLabel} ${payload.need?.trim() || emailCopy.notProvided}`,
+    `${emailCopy.aiLabel} ${payload.aiComfort?.trim() || emailCopy.notProvided}`,
   ];
 
-  if (kind === "inquiry") {
-    lines.push(`${emailCopy.companyLabel} ${payload.company?.trim() || emailCopy.notProvided}`);
-  }
-
-  lines.push(`${emailCopy.typeLabel} ${payload.businessType?.trim() || emailCopy.notProvided}`);
-
-  const detail = payload.detail?.trim();
-  if (detail) {
-    lines.push("", emailCopy.detailLabel, detail);
-  }
-
-  const extra = payload.extra?.trim();
-  if (extra) {
-    lines.push("", emailCopy.extraLabel, extra);
+  const goal = payload.goal?.trim();
+  if (goal) {
+    lines.push("", emailCopy.goalLabel, goal);
   }
 
   lines.push("", emailCopy.preparedOn);
@@ -62,4 +54,8 @@ export function prepareLead(kind: LeadKind, payload: LeadPayload = {}): Prepared
 export function confirmationFor(template: string, name: string) {
   const first = name.trim().split(/\s+/)[0] || name.trim();
   return template.replace("[first name]", first);
+}
+
+export function calendarUrl() {
+  return (process.env.NEXT_PUBLIC_CALENDAR_URL || "").trim();
 }

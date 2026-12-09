@@ -2,73 +2,79 @@ import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const routes = ["/", "/personas", "/waitlist", "/disclosure"];
+const routes = ["/", "/ugc-content", "/web-design", "/work", "/how-it-works", "/contact", "/disclosure"];
 const oldRoutes = ["/partners", "/partners/distribution", "/partners/opportunities", "/build-with-us"];
+const droppedRoutes = ["/personas", "/waitlist"];
+const safetyRoutes = ["/packages", "/pricing"];
 const paidLink = "Paid link. AutomatedBrands earns a commission if you buy through it.";
 const banned = /AutomatedRE|AutomatedLO|100\+ offices/;
 const dash = /[\u2013\u2014]/;
+const aiBadge = "AI-generated creator. Fictional character.";
 
-async function fillWaitlist(page: Page) {
-  await page.getByLabel("First name").fill("QA Test Person");
-  await page.getByLabel("Email", { exact: true }).fill("qa@example.com");
-  await page.getByLabel("What kind of business do you run?").selectOption("Agency or consultancy");
-  await page.getByLabel(/Yes, email me about the Persona Kit/).check();
-}
-
-async function fillInquiry(page: Page) {
+async function fillBrief(page: Page) {
+  await page.getByLabel("What do you need?").selectOption("Content");
+  await page.getByLabel("Business name and website").fill("Example Company");
   await page.getByLabel("Your name", { exact: true }).fill("QA Test Person");
-  await page.getByLabel("Work email").fill("qa@example.com");
-  await page.getByLabel("Business name or website (optional)").fill("Example Company");
-  await page.getByLabel("What kind of business is it?").selectOption("Software or online tool");
-  await page.getByLabel("What would you want an AI host to explain?").fill("We want short explainer videos about our onboarding process for new customers.");
-  await page.getByLabel(/Yes, email me about this/).check();
+  await page.getByLabel("Email", { exact: true }).fill("qa@example.com");
+  await page.getByLabel("Your main goal, in one sentence").fill("We want short labeled videos that match a new website.");
+  await page.getByLabel("Are you comfortable with AI creators that are clearly labeled as AI?").selectOption("Yes");
+  await page.getByLabel(/Yes, you can email me about this project/).check();
 }
 
-test("home is a labeled AI host landing, not a parent-company brand family", async ({ page }) => {
+test("home is the We Build Brands agency landing", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
   const response = await page.goto("/", { waitUntil: "networkidle" });
   expect(response?.status()).toBe(200);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("AI hosts. Labeled AI. Every single time.");
-  await expect(page.locator(".ai-label-strip")).toContainText("Every host on this site is AI-generated. Not a real person. Always labeled.");
-  await expect(page.getByRole("link", { name: "Join the Persona Kit waitlist" }).first()).toHaveAttribute("href", "/waitlist");
-  await expect(page.locator("[data-persona-card]")).toHaveCount(4);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("We Build Brands!");
+  await expect(page.locator(".ai-label-strip")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Start a project" }).first()).toHaveAttribute("href", "/contact");
+  await expect(page.getByRole("link", { name: "Get a brand audit" }).first()).toHaveAttribute("href", "/contact?service=audit");
   await expect(page.locator("main")).not.toContainText("Marcus");
-  await expect(page.locator("main")).not.toContainText("Event Beast");
-  await expect(page.locator("main form, .company-hero img")).toHaveCount(1);
-  for (const id of ["what-we-make", "personas", "how-it-works", "waitlist-cta", "business", "disclosure", "faq"]) {
+  await expect(page.locator("main")).not.toContainText(paidLink);
+  await expect(page.locator("main")).not.toContainText("free");
+  for (const id of ["services", "selected-work", "how-it-works"]) {
     await page.locator(`#${id}`).scrollIntoViewIfNeeded();
     await expect(page.locator(`#${id}`)).toBeVisible();
   }
   expect(errors).toEqual([]);
 });
 
-test("persona cards, Maren pending, AI badges, and paid-link disclosure are in place", async ({ page }) => {
-  for (const route of ["/", "/personas"]) {
-    await page.goto(route, { waitUntil: "networkidle" });
-    const cards = page.locator("[data-persona-card]");
-    await expect(cards).toHaveCount(4);
-    for (const card of await cards.all()) {
-      await expect(card.getByText("AI-generated host. Not a real person.", { exact: true })).toBeVisible();
-    }
-    await expect(page.locator('[data-persona="maren"]')).toContainText("Pending. Not active.");
-    await expect(page.locator("main")).not.toContainText("Marcus");
+test("AI badges, Maren on hold, and paid-link only on disclosure", async ({ page }) => {
+  await page.goto("/ugc-content", { waitUntil: "networkidle" });
+  await expect(page.locator("#ai-creators")).toBeVisible();
+  const cards = page.locator("[data-creator-card]");
+  await expect(cards).toHaveCount(4);
+  for (const card of await cards.all()) {
+    await expect(card.getByText(aiBadge, { exact: true })).toBeVisible();
   }
+  await expect(page.locator('[data-creator="maren"]')).toContainText("On hold. Not active.");
+  await expect(page.locator("main")).not.toContainText("Marcus");
   await page.goto("/");
-  await expect(page.locator("main")).toContainText(paidLink);
+  await expect(page.locator("main")).not.toContainText(paidLink);
+  await expect(page.locator(".site-footer")).not.toContainText(paidLink);
   await page.goto("/disclosure");
   await expect(page.locator("main")).toContainText(paidLink);
 });
 
-test("old model routes permanently redirect home", async ({ request, page }) => {
+test("old model and dropped routes permanently redirect", async ({ request, page }) => {
   for (const path of oldRoutes) {
     const response = await request.get(path, { maxRedirects: 0 });
     expect(response.status(), path).toBe(308);
     const location = response.headers().location;
     expect(new URL(location, "http://127.0.0.1:3214").pathname, path).toBe("/");
   }
+  const personas = await request.get("/personas", { maxRedirects: 0 });
+  expect(personas.status()).toBe(308);
+  expect(personas.headers().location).toContain("/ugc-content");
+  expect(personas.headers().location).toContain("#ai-creators");
+  for (const path of [...droppedRoutes.slice(1), ...safetyRoutes]) {
+    const response = await request.get(path, { maxRedirects: 0 });
+    expect(response.status(), path).toBe(308);
+    expect(new URL(response.headers().location, "http://127.0.0.1:3214").pathname, path).toBe("/contact");
+  }
   await page.goto("/partners");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("AI hosts. Labeled AI. Every single time.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("We Build Brands!");
 });
 
 test("rendered copy has no banned brands, offices, prices, or dash characters", async ({ page }) => {
@@ -76,6 +82,9 @@ test("rendered copy has no banned brands, offices, prices, or dash characters", 
   expect(source).not.toMatch(banned);
   expect(source).not.toMatch(dash);
   expect(source).not.toMatch(/COPY: pending Rio/);
+  expect(source).toContain("hiddenWork");
+  expect(source).toContain("Momentum Builder App");
+  expect(source).not.toMatch(/Zara Hair Studio|Ferrell Home Loans|zarahairstudio|ferrellhomeloans/i);
   for (const route of routes) {
     await page.goto(route, { waitUntil: "networkidle" });
     const text = await page.locator("body").innerText();
@@ -84,36 +93,33 @@ test("rendered copy has no banned brands, offices, prices, or dash characters", 
     expect(text, route).not.toMatch(/\$/);
     expect(text, route).not.toContain("AutomatedRE");
     expect(text, route).not.toContain("AutomatedLO");
+    expect(text, route).not.toMatch(/\bfree\b/i);
   }
 });
 
-test("the approved logo stays consistent", async ({ page }) => {
+test("the Spotlight logo and tokens stay consistent", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
-  for (const image of await page.locator("main img").all()) {
-    await image.scrollIntoViewIfNeeded();
-    await expect.poll(() => image.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), {
-      timeout: 15000, message: `Image did not load: ${await image.getAttribute("alt")}`,
-    }).toBe(true);
-  }
-  const ids = await page.locator("svg linearGradient").evaluateAll(elements => elements.map(e => e.id));
-  expect(new Set(ids).size).toBe(ids.length);
-  const mark = await page.locator(".site-header .brand-mark > path").evaluateAll(paths => paths.map(p => p.getAttribute("d")));
-  expect(mark).toEqual(["M44 7h18l31 72H72L44 7Z", "M7 79 44 7h18L28 79H7Z", "M42 59h22l9 20H32l10-20Z"]);
+  await expect(page.locator(".site-header .brand-mark")).toBeVisible();
+  await expect(page.locator(".site-header .brand-wordmark")).toHaveAttribute("src", "/brand/wordmark-light.svg");
   const colors = await page.evaluate(() => {
     const css = getComputedStyle(document.documentElement);
-    return [css.getPropertyValue("--ice").trim(), css.getPropertyValue("--steel").trim()];
+    return [
+      css.getPropertyValue("--color-primary").trim(),
+      css.getPropertyValue("--color-secondary").trim(),
+      css.getPropertyValue("--color-background").trim(),
+    ];
   });
-  expect(colors).toEqual(["#78d8ff", "#c4cdd8"]);
+  expect(colors.map(value => value.toLowerCase())).toEqual(["#1f2a8a", "#f2542d", "#faf7f2"]);
 });
 
 test("mobile navigation closes and works across routes", async ({ page }, info) => {
   test.skip(info.project.name === "desktop", "Only relevant at mobile sizes.");
-  await page.goto("/waitlist");
-  const toggle = page.getByRole("button", { name: "Open navigation" });
+  await page.goto("/contact");
+  const toggle = page.getByRole("button", { name: "Open menu" });
   await toggle.click();
   await expect(page.locator(".menu-toggle")).toHaveAttribute("aria-expanded", "true");
-  await page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "AI hosts" }).click();
-  await expect(page).toHaveURL(/\/personas$/);
+  await page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "Content" }).click();
+  await expect(page).toHaveURL(/\/ugc-content$/);
   await expect(page.locator(".menu-toggle")).toHaveAttribute("aria-expanded", "false");
   await page.locator(".menu-toggle").click();
   await page.keyboard.press("Escape");
@@ -121,21 +127,21 @@ test("mobile navigation closes and works across routes", async ({ page }, info) 
   await expect(page.locator(".menu-toggle")).toBeFocused();
 });
 
-test("the personas heading lands below the sticky header", async ({ page }) => {
-  await page.goto("/");
-  await page.locator("#personas-title").scrollIntoViewIfNeeded();
+test("the AI creators heading lands below the sticky header", async ({ page }) => {
+  await page.goto("/ugc-content#ai-creators");
+  await page.locator("#creators-title").scrollIntoViewIfNeeded();
   await expect.poll(() => page.evaluate(() => {
-    const heading = document.querySelector("#personas-title")!.getBoundingClientRect();
+    const heading = document.querySelector("#creators-title")!.getBoundingClientRect();
     const header = document.querySelector(".site-header")!.getBoundingClientRect();
     return heading.top >= header.bottom - 1 && heading.top < innerHeight;
   })).toBe(true);
 });
 
-test("/waitlist prepares an email-draft waitlist note without submitting data", async ({ page }) => {
-  await page.goto("/waitlist", { waitUntil: "networkidle" });
+test("/contact prepares an email-draft brief without submitting data", async ({ page }) => {
+  await page.goto("/contact", { waitUntil: "networkidle" });
   await page.getByRole("button", { name: "Prepare my email" }).click();
-  expect(await page.getByLabel("First name").evaluate((i: HTMLInputElement) => i.validity.valueMissing)).toBe(true);
-  await fillWaitlist(page);
+  expect(await page.getByLabel("Your name").evaluate((i: HTMLInputElement) => i.validity.valueMissing)).toBe(true);
+  await fillBrief(page);
   const submissions: string[] = [];
   page.on("request", req => {
     if (req.method() === "POST" || req.url().includes("QA%20Test") || req.url().includes("QA+Test")) submissions.push(req.url());
@@ -144,30 +150,39 @@ test("/waitlist prepares an email-draft waitlist note without submitting data", 
   await expect(page.getByRole("status").filter({ hasText: "Your message is ready, QA." })).toBeVisible();
   const href = await page.getByRole("link", { name: "Open email draft" }).getAttribute("href");
   expect(href).toMatch(/^mailto:jonathan@jonathanferrell.com\?/);
-  expect(new URL(href!).searchParams.get("subject")).toBe("AutomatedBrands waitlist");
+  expect(new URL(href!).searchParams.get("subject")).toBe("AutomatedBrands project brief");
   expect(new URL(href!).searchParams.get("body")).toContain("QA Test Person");
-  expect(new URL(href!).searchParams.get("body")).not.toContain("Example Company");
+  expect(new URL(href!).searchParams.get("body")).toContain("Example Company");
   expect(submissions).toEqual([]);
+  const calendarLink = page.getByRole("link", { name: /CONFIRM: calendar URL/ });
+  await expect(calendarLink).toHaveAttribute("href", "#");
+  await expect(calendarLink).toHaveAttribute("aria-disabled", "true");
+  await expect(page.locator("#project-form")).not.toContainText("budget");
 });
 
-test("home inquiry prepares an email draft for a persona team", async ({ page }) => {
-  await page.goto("/", { waitUntil: "networkidle" });
-  await page.locator("#business").scrollIntoViewIfNeeded();
-  await fillInquiry(page);
-  await page.locator("#business-form").getByRole("button", { name: "Prepare my email" }).click();
-  await expect(page.getByRole("status").filter({ hasText: "Your message is ready, QA." })).toBeVisible();
-  const href = await page.locator("#business-form").getByRole("link", { name: "Open email draft" }).getAttribute("href");
-  expect(new URL(href!).searchParams.get("subject")).toBe("AutomatedBrands persona team inquiry");
-  expect(new URL(href!).searchParams.get("body")).toContain("Example Company");
+test("brand audit CTA presets the service picker", async ({ page }) => {
+  await page.goto("/contact?service=audit");
+  await expect(page.getByLabel("What do you need?")).toHaveValue("Brand audit");
+});
+
+test("/work shows only jonathanferrell.com", async ({ page }) => {
+  await page.goto("/work", { waitUntil: "networkidle" });
+  await expect(page.locator("[data-work-card]")).toHaveCount(1);
+  await expect(page.locator("main")).toContainText("jonathanferrell.com");
+  await expect(page.locator("main")).not.toContainText("Cuantico");
+  await expect(page.locator("main")).not.toContainText("Momentum Builder");
+  await expect(page.locator("main")).not.toContainText("DSCR");
+  await expect(page.locator("main")).not.toContainText("Zara");
+  await expect(page.locator("main")).not.toContainText("Ferrell Home Loans");
 });
 
 test("whitespace-only input is rejected and the copy fallback is clear", async ({ page }) => {
-  await page.goto("/waitlist");
-  await fillWaitlist(page);
-  await page.getByLabel("First name").fill("    ");
+  await page.goto("/contact");
+  await fillBrief(page);
+  await page.getByLabel("Your name").fill("    ");
   await page.getByRole("button", { name: "Prepare my email" }).click();
-  await expect(page.locator(".inquiry-form").getByRole("alert")).toContainText("Add your first name.");
-  await page.getByLabel("First name").fill("QA Test Person");
+  await expect(page.locator(".inquiry-form").getByRole("alert")).toContainText("Add your name.");
+  await page.getByLabel("Your name").fill("QA Test Person");
   await page.getByRole("button", { name: "Prepare my email" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Nothing has been sent" })).toBeVisible();
 });
@@ -211,17 +226,17 @@ test("automated accessibility checks pass across all routes and review state", a
     const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
     expect(result.violations.map(v => ({ rule: v.id, nodes: v.nodes.map(n => ({ target: n.target, summary: n.failureSummary })) })), route).toEqual([]);
   }
-  await page.goto("/waitlist");
-  await fillWaitlist(page);
+  await page.goto("/contact");
+  await fillBrief(page);
   await page.getByRole("button", { name: "Prepare my email" }).click();
   const result = await new AxeBuilder({ page }).include(".inquiry-form").withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
   expect(result.violations).toEqual([]);
 });
 
-test("reduced motion, skip-link activation, and FAQ schema still work", async ({ page }, info) => {
+test("reduced motion, skip-link activation still work", async ({ page }, info) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const values = await page.locator(".company-hero h1, .hero-lower").evaluateAll(elements => elements.map(e => getComputedStyle(e).animationName));
+  const values = await page.locator(".page-hero h1").evaluateAll(elements => elements.map(e => getComputedStyle(e).animationName));
   expect(values.every(value => value === "none")).toBe(true);
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe("auto");
   if (info.project.name === "webkit") await page.getByRole("link", { name: "Skip to content" }).focus();
@@ -229,9 +244,6 @@ test("reduced motion, skip-link activation, and FAQ schema still work", async ({
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("main")).toBeFocused();
-  const faq = await page.locator('script[type="application/ld+json"]').textContent();
-  expect(faq).toContain("FAQPage");
-  expect(faq).toContain("What is AutomatedBrands?");
 });
 
 test("social image, icons, sitemap, security headers, and branded 404 are served", async ({ page, request }) => {
@@ -247,11 +259,11 @@ test("social image, icons, sitemap, security headers, and branded 404 are served
   expect(sitemap.status()).toBe(200);
   const sitemapText = await sitemap.text();
   for (const route of routes.slice(1)) expect(sitemapText).toContain(route);
-  for (const route of oldRoutes) expect(sitemapText).not.toContain(route);
+  for (const route of [...oldRoutes, ...droppedRoutes]) expect(sitemapText).not.toContain(route);
   const missing = await page.goto("/not-a-real-page");
   expect(missing?.status()).toBe(404);
   await page.getByRole("link", { name: "Go to the home page" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("AI hosts. Labeled AI.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("We Build Brands!");
 });
 
 test("content and direct email remain available without JavaScript", async ({ browser, baseURL }) => {
@@ -259,9 +271,9 @@ test("content and direct email remain available without JavaScript", async ({ br
   try {
     const page = await context.newPage();
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("AI hosts. Labeled AI.");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("We Build Brands!");
     await expect(page.getByRole("navigation", { name: "Navigation without JavaScript" })).toBeVisible();
-    await page.goto("/waitlist");
+    await page.goto("/contact");
     await expect(page.locator(".inquiry-form form")).toBeHidden();
     await expect(page.getByRole("link", { name: "Prepare my email" })).toHaveAttribute("href", /^mailto:jonathan@jonathanferrell.com/);
   } finally { await context.close(); }
